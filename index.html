@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>천상의 인벤으로 점치는 하루운세 v9</title>
+<style>
+:root{--bg:#101827;--panel:#182438;--panel2:#202f47;--line:#34445e;--txt:#edf3ff;--muted:#aab8ce;--gold:#ffd36a;--mint:#78e0c0;--blue:#8dbbff;--pink:#ff9db5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0c1422,#17253a 55%,#101827);color:var(--txt);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:22px}
+.wrap{max-width:940px;margin:auto}.hero{text-align:center;padding:18px 10px 24px}.hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px);color:var(--gold)}.hero p{color:var(--muted);margin:0 0 13px}.newtab{background:#2d4564;color:#eef5ff;border:1px solid #526b8b;padding:9px 14px;font-size:13px}
+.panel{background:rgba(24,36,56,.96);border:1px solid var(--line);border-radius:18px;padding:20px;margin:15px 0;box-shadow:0 12px 32px #0003}
+h2{font-size:20px;margin:0 0 14px}h2 small{font-size:12px;color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{background:var(--panel2);padding:12px;border-radius:12px}.field label{display:block;color:#dce7f8;font-size:14px;margin-bottom:7px}.field input{width:100%;border:1px solid #526681;border-radius:9px;background:#0e1929;color:white;padding:12px;font-size:18px;font-weight:700;outline:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #ffd36a25}.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.total{background:#0e1929;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}.total span{display:block;color:var(--muted);font-size:13px}.total strong{font-size:25px;color:var(--gold)}
+button{border:0;border-radius:11px;padding:13px 18px;font-size:16px;font-weight:800;cursor:pointer}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}.go{background:var(--gold);color:#28200e}.reset{background:#34445e;color:white}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fortune{border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(160deg,#202f47,#121e30)}.fortune h3{margin:0 0 8px;font-size:17px}.fortune .score{font-size:25px;font-weight:900;margin:5px 0;color:var(--gold)}.fortune .tier{font-size:13px;color:var(--mint);font-weight:700}.fortune p{font-size:14px;line-height:1.65;color:#d6e0ef;margin:10px 0 0}
+.growth h3{color:var(--mint)}.health h3{color:var(--pink)}.wealth h3{color:var(--gold)}.beni h3{color:var(--blue)}.club h3{color:#f6bd83}
+.note{font-size:13px;line-height:1.7;color:var(--muted)}.foot{text-align:center;color:#8090a8;font-size:12px;padding:12px}
+@media(max-width:650px){body{padding:12px}.grid{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fortune{padding:11px}.fortune h3{font-size:15px}.fortune .score{font-size:20px}.fortune p{font-size:13px}.totals{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>✨ 천상의 인벤으로 점치는 하루운세 ✨</h1>
+<p>오늘 모은 경험치·이니·베니로 성장운 · 건강운 · 재물운 · 보너스운을 확인해 보세요!</p>\n<button class="newtab" id="openNewTab" type="button">↗ 게임 새 창으로 열기</button>
+</header>
+
+<section class="panel">
+<h2>🎲 마블 활동 입력</h2>
+<div class="grid">
+<div class="field"><label for="marExp">마블 경험치</label><input id="marExp" class="num" inputmode="numeric" autocomplete="off" placeholder="경험치 입력"></div>
+<div class="field"><label for="marBeni">마블 베니</label><input id="marBeni" class="num" inputmode="numeric" autocomplete="off" placeholder="베니 입력"></div>
+<div class="field"><label for="marIni">마블 이니</label><input id="marIni" class="num" inputmode="numeric" autocomplete="off" placeholder="이니 입력"></div>
+<div class="field"><label for="startCount">출발점 횟수</label><input id="startCount" class="num" inputmode="numeric" autocomplete="off" placeholder="출발점 횟수 입력"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>🎰 룰렛 활동 입력</h2>
+<div class="grid">
+<div class="field"><label for="rouletteExp">룰렛 경험치</label><input id="rouletteExp" class="num" inputmode="numeric" autocomplete="off" placeholder="경험치 입력"></div>
+<div class="field"><label for="rouletteIni">룰렛 이니</label><input id="rouletteIni" class="num" inputmode="numeric" autocomplete="off" placeholder="이니 입력"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>👍 구독 · 좋아요 입력</h2>
+<div class="grid">
+<div class="field"><label for="likeBeni">구독·좋아요 베니</label><input id="likeBeni" class="num" inputmode="numeric" autocomplete="off" placeholder="베니 입력"></div>
+<div class="field"><label for="likeIni">구독·좋아요 이니</label><input id="likeIni" class="num" inputmode="numeric" autocomplete="off" placeholder="이니 입력"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>📊 오늘의 합계</h2>
+<div class="totals">
+<div class="total"><span>총 경험치</span><strong id="totalExp">0</strong></div>
+<div class="total"><span>총 이니</span><strong id="totalIni">0</strong></div>
+<div class="total"><span>총 베니</span><strong id="totalBeni">0</strong></div>
+</div>
+<div class="hint">경험치 합계는 성장운·건강운에, 이니 합계는 재물운에 반영됩니다.</div>
+</section>
+
+<div class="actions">
+<button class="go" id="judge">🔮 오늘의 운세 판정하기</button>
+<button class="reset" id="reset">초기화</button>
+</div>
+
+<section class="panel" id="resultPanel" hidden>
+<h2>🌟 오늘의 세 가지 운세</h2>
+<div class="results">
+<article class="fortune growth"><h3>🌱 성장운</h3><div class="score" id="growthScore">-</div><div class="tier" id="growthTier"></div><p id="growthText"></p></article>
+<article class="fortune health"><h3>💗 건강운</h3><div class="score" id="healthScore">-</div><div class="tier" id="healthTier"></div><p id="healthText"></p></article>
+<article class="fortune wealth"><h3>💰 재물운</h3><div class="score" id="wealthScore">-</div><div class="tier" id="wealthTier"></div><p id="wealthText"></p></article>
+<article class="fortune beni"><h3>🎁 뜻밖의 보너스운</h3><div class="score" id="beniScore">-</div><div class="tier" id="beniTier"></div><p id="beniText"></p></article>\n<article class="fortune club"><h3>🏃 18클럽 탈출운</h3><div class="score" id="clubScore">-</div><div class="tier" id="clubTier"></div><p id="clubText"></p></article>
+</div>
+</section>
+
+<section class="panel">
+<h2>📌 판정 기준</h2>
+<p class="note"><b>성장운·건강운:</b> 마블 경험치와 룰렛 경험치를 합산합니다. 50점이 평균이며 10점 단위로 구간을 나눠 0점부터 220점 이상까지 판정합니다. 성장운과 건강운은 같은 경험치 구간을 사용하지만 해설은 서로 다릅니다.</p>
+<p class="note"><b>재물운:</b> 마블·룰렛·구독·좋아요에서 얻은 이니를 합산합니다. 2,000점이 평균이며 100점 단위로 0점부터 10,000점 이상까지 총 101단계로 판정합니다.</p>\n<p class="note"><b>18클럽 탈출운:</b> 구독·좋아요의 이니가 정확히 18점이고 베니가 0점이면 18클럽 재입성, 베니가 함께 나오면 클럽 탈출 성공으로 풀이합니다. 이니가 18점이 아니더라도 베니가 있으면 탈출 성공 문구를 보여줍니다.</p>\n<p class="note"><b>뜻밖의 보너스운:</b> 마블과 구독·좋아요로 얻은 베니를 합산합니다. 10점이 기본 기준이며 1점 단위로 0~20점까지 총 21단계로 풀이합니다. 베니는 큰 점수는 아니어도 예상 못 한 순간에 힘을 보태는 작지만 꼭 필요한 행운으로 표현합니다.</p>
+<p class="note"><b>새 창 열기:</b> 커뮤니티 링크 자체가 같은 창에서 열리는 동작은 게시판이 결정하므로 게임이 강제로 바꿀 수 없습니다. 게임을 연 뒤 상단의 “게임 새 창으로 열기” 버튼을 누르면 게임이 새 탭에 열리고 기존 커뮤니티 탭은 그대로 남습니다.</p>\n<p class="note"><b>입력 방법:</b> 숫자 입력칸은 처음부터 비어 있습니다. 0을 지우지 않고 바로 숫자를 입력하면 됩니다. 쉼표나 공백은 자동으로 무시됩니다.</p>
+</section>
+<div class="foot">천상의 인벤 운세 연구소 · 오늘도 득템과 무사고를 기원합니다 🍀</div>
+</div>
+<script>
+const ids=["marExp","marBeni","marIni","startCount","rouletteExp","rouletteIni","likeBeni","likeIni"];
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,parseInt(($(id).value||"").replace(/[^\d]/g,""),10)||0);
+const fmt=n=>n.toLocaleString("ko-KR");
+function totals(){
+ const exp=num("marExp")+num("rouletteExp");
+ const ini=num("marIni")+num("rouletteIni")+num("likeIni");
+ const beni=num("marBeni")+num("likeBeni");
+ $("totalExp").textContent=fmt(exp);$("totalIni").textContent=fmt(ini);$("totalBeni").textContent=fmt(beni);
+ return {exp,ini,beni};
+}
+ids.forEach(id=>$(id).addEventListener("input",totals));
+
+const growthLines=[
+"오늘은 씨앗을 심는 날입니다. 당장 싹이 보이지 않아도 경험치는 차곡차곡 쌓이고 있어요. 조급해하지 말고 기본기를 다져보세요.",
+"성장 속도가 아직 느릿느릿합니다. 거북이도 꾸준히 가면 결승선에 도착하죠. 오늘은 작은 목표 하나만 완수해도 성공입니다.",
+"성장의 불씨가 켜졌습니다. 작은 경험치라도 모이면 나중엔 큰 차이가 됩니다. 내일의 나에게 투자했다고 생각하세요.",
+"조금씩 탄력이 붙는 구간입니다. 무리한 한 방보다 꾸준한 활동이 더 큰 결실을 가져옵니다.",
+"평균을 향해 가는 중입니다. 아직 워밍업 단계지만 방향은 좋습니다. 오늘의 노력이 다음 레벨의 발판이 됩니다.",
+"평균선에 거의 닿았습니다. 이제부터는 작은 차이가 성장의 재미를 만듭니다. 딱 한 번만 더 도전해 볼까요?",
+"평균 달성! 오늘 할 일은 해낸 셈입니다. 무리해서 달리기보다 이 페이스를 오래 유지하는 것이 진짜 고수의 길입니다.",
+"평균을 넘어섰습니다. 남들보다 한 발 앞서 나가는 흐름이네요. 좋은 기회를 놓치지 말고 차근차근 챙기세요.",
+"성장 기세가 제법 좋습니다. 경험치가 경험치를 부르는 날! 다만 숫자에 취해 쉬는 시간을 잊지는 마세요.",
+"상승세가 뚜렷합니다. 오늘의 활동이 내일의 자신감을 만들어 줍니다. 이 흐름을 즐기되 페이스 조절은 필수!",
+"평균의 두 배에 가까운 성과입니다. 오늘은 성장 그래프가 웃고 있네요. 노력한 만큼 뿌듯함을 누려도 좋겠습니다.",
+"레벨업 기운이 강하게 들어왔습니다. 미뤄둔 목표를 하나 처리하기 좋은 날입니다. 작은 성취를 꼭 기록해 두세요.",
+"성장운이 상당히 좋습니다. 꾸준함과 집중력이 함께 빛나는 날이네요. 주변의 좋은 팁도 적극적으로 흡수해 보세요.",
+"오늘은 성장에 날개가 달렸습니다. 평소보다 한 단계 높은 목표에 도전해도 좋지만, 욕심은 계획 안에서만!",
+"상위권의 성장 흐름입니다. 노력의 흔적이 숫자로 보이는 날이네요. 지금의 리듬을 잃지 않는 것이 중요합니다.",
+"성장 엔진이 제대로 예열됐습니다. 배움과 활동이 모두 잘 맞물립니다. 오늘 얻은 경험을 내일의 전략으로 연결하세요.",
+"상승 기류가 강합니다. 새로운 시도에도 좋은 날이지만, 무작정 벌이기보다는 가장 중요한 일부터 마무리하세요.",
+"성장운 대호조! 경험치가 쑥쑥 자라는 흐름입니다. 주변에서 비결을 물어볼지도 모르겠네요. 겸손은 장착하고 기쁨은 누리세요.",
+"오늘은 기록을 세워도 이상하지 않은 날입니다. 다만 한 번의 대박보다 반복 가능한 습관이 더 귀한 보상입니다.",
+"성장운이 정점을 향합니다. 집중력이 살아 있고 성취감도 큽니다. 중요한 목표를 밀어붙이되 컨디션을 챙기세요.",
+"천상계 문턱에 도착했습니다. 노력과 운이 동시에 움직이는 날! 오늘의 성과를 잘 저장해 두면 오래 든든하겠습니다.",
+"대단한 성장세입니다. 오늘은 경험치 창을 열 때마다 미소가 번질 만하네요. 그래도 현실의 할 일도 잊지 마세요.",
+"220점 이상, 전설의 성장 기록입니다! 경험치가 아니라 경험치 광맥을 발견한 수준이군요. 오늘의 활약은 오래 회자될 만합니다."
+];
+const healthLines=[
+"건강운은 몸의 속도를 살피라는 신호입니다. 무리한 활동보다 물 한 잔과 가벼운 스트레칭으로 하루를 시작하세요.",
+"몸이 아직 시동을 거는 중입니다. 피곤함을 무시하지 말고 틈틈이 쉬어 주세요. 오늘은 무리하지 않는 것이 실력입니다.",
+"컨디션을 천천히 끌어올리는 날입니다. 식사와 수면 시간을 챙기면 몸도 한결 가벼워질 수 있어요.",
+"기운이 조금씩 살아납니다. 오래 앉아 있었다면 잠깐 일어나 몸을 풀어주세요. 작은 움직임이 큰 차이를 만듭니다.",
+"평균을 향해 가는 무난한 흐름입니다. 몸이 보내는 신호에 귀 기울이고, 피로가 쌓이기 전에 쉬어가는 지혜가 필요합니다.",
+"컨디션이 평균선에 가까워졌습니다. 오늘은 일과 휴식의 균형을 맞추기 좋습니다. 과식과 무리한 야근은 살짝 피하세요.",
+"건강운 평균 달성! 특별한 무리 없이 일상을 보내기 좋은 흐름입니다. 안전수칙만 잘 지켜도 하루가 든든하겠어요.",
+"활력이 조금 더 올라왔습니다. 가벼운 산책이나 스트레칭으로 기분 좋은 리듬을 만들어 보세요.",
+"몸과 마음의 호흡이 잘 맞는 날입니다. 다만 자신감이 넘쳐도 운전·작업 중 방심은 금물입니다.",
+"컨디션 상승세입니다. 집중력도 좋아질 수 있는 흐름이니 중간중간 수분을 보충하고 자세를 바로잡아 주세요.",
+"건강운이 꽤 든든합니다. 움직일 힘이 생기는 날이지만, 과한 운동으로 내일의 체력을 당겨 쓰지는 마세요.",
+"활력 충전이 잘되는 구간입니다. 기분 전환 겸 가벼운 운동을 해보세요. 몸이 보내는 피로 신호는 꼭 존중해야 합니다.",
+"몸의 리듬이 안정적인 흐름입니다. 규칙적인 식사와 충분한 수면을 유지하면 좋은 컨디션을 이어가기 쉽겠습니다.",
+"건강운에 산뜻한 바람이 붑니다. 답답했던 몸을 풀고 기분 좋게 움직여 보세요. 안전은 언제나 최우선입니다.",
+"체력 관리가 빛을 보는 날입니다. 평소 해오던 좋은 습관이 든든한 버팀목이 됩니다. 무리한 일정만 피하세요.",
+"컨디션이 아주 좋은 흐름입니다. 일의 효율도 올라갈 수 있겠네요. 그래도 휴식 없는 질주는 오래가지 못합니다.",
+"활력이 넘치는 날입니다. 운동이나 야외 활동을 계획해도 좋지만 준비운동과 안전장비는 꼭 챙기세요.",
+"건강운 대호조! 몸과 마음에 여유를 만들어 보세요. 바쁠수록 식사와 수분 섭취를 거르지 않는 것이 포인트입니다.",
+"좋은 컨디션을 누리기 쉬운 날입니다. 평소 미뤘던 건강 습관을 하나 시작해 보세요. 꾸준함이 최고의 보약입니다.",
+"체력과 집중력이 함께 살아나는 흐름입니다. 중요한 일을 처리하기 좋지만, 피로가 쌓이면 바로 쉬어가는 것이 좋습니다.",
+"건강운이 최상위권입니다. 몸이 가볍게 느껴질 수 있는 날이지만 무리한 자신감은 금물! 안전하게 마무리하세요.",
+"활력 게이지가 가득 찬 듯한 날입니다. 그래도 몸은 무한 배터리가 아니죠. 적절한 휴식으로 좋은 흐름을 지켜주세요.",
+"220점 이상, 건강운 전설급 흐름입니다! 기분 좋은 활력이 가득한 날로 풀이됩니다. 다만 운세는 재미로 보고 실제 건강 상태와 안전을 가장 우선하세요."
+];
+const wealthPhrases=[
+"지갑이 잠잠한 구간입니다. 오늘은 큰 지출보다 새는 돈부터 막아보세요.",
+"재물운이 바닥을 벗어나려 합니다. 작은 이니도 소중히 모으면 언젠가 든든한 숫자가 됩니다.",
+"잔돈의 힘을 확인하는 날입니다. 충동구매는 잠시 보류하고 필요한 것부터 챙기세요.",
+"재물운이 조금씩 깨어납니다. 뜻밖의 대박을 기다리기보다 알뜰한 선택이 이득입니다.",
+"소소한 재물 흐름입니다. 지갑을 열기 전 한 번 더 생각하면 만족도가 올라갑니다.",
+"평균을 향해 가는 중입니다. 작은 보상이 쌓이는 흐름이니 무리한 소비만 조심하세요.",
+"재물운 평균권입니다. 들어온 만큼 잘 관리하는 것이 오늘의 핵심 미션입니다.",
+"평균을 넘어선 재물 기운입니다. 기분 좋은 보상이지만 계획 없는 지출은 운을 새게 만듭니다.",
+"이니 흐름이 제법 괜찮습니다. 작은 득템이나 보너스를 기대해 볼 만한 기분 좋은 구간입니다.",
+"재물운 상승세! 지갑에 미소가 번질 만하지만, 할인이라는 말에 무조건 흔들리지는 마세요.",
+"제법 든든한 재물 흐름입니다. 모으는 재미를 느끼기 좋은 날, 작은 목표를 세워보세요.",
+"재물운이 한 단계 올라섰습니다. 기회가 보여도 조건을 꼼꼼히 확인하는 신중함이 복을 지킵니다.",
+"수입과 보상의 흐름이 좋습니다. 오늘은 합리적인 선택이 더 큰 만족으로 돌아오겠습니다.",
+"재물운에 훈풍이 붑니다. 예상 밖의 소소한 이득을 누리되, 지출 계획도 함께 챙기세요.",
+"지갑이 제법 든든해지는 흐름입니다. 저축이나 포인트 정리처럼 실속 있는 행동에 잘 맞는 날입니다.",
+"재물운 상위권! 이니가 모이는 재미가 쏠쏠하겠네요. 기쁨은 누리고 낭비는 줄여보세요.",
+"좋은 재물 기운이 이어집니다. 다만 큰 결정을 내릴 때는 숫자와 조건을 다시 확인하세요.",
+"재물운이 크게 상승했습니다. 보상받는 기분을 만끽하되, 한 번의 행운을 당연하게 여기지는 마세요.",
+"지갑에 든든한 바람이 붑니다. 현명하게 관리하면 오늘의 성과가 내일의 여유로 이어지겠습니다.",
+"상당한 재물운입니다. 이니 부자가 되는 길이 보이네요. 계획적인 관리가 행운을 오래 붙잡아 줍니다.",
+"재물운 대호조! 뜻밖의 보너스 같은 기분을 즐겨도 좋겠습니다. 단, 무리한 소비는 행운도 피해 갑니다.",
+"오늘은 지갑이 활짝 웃는 날입니다. 얻은 것을 잘 지키는 것까지가 진짜 재물 실력입니다.",
+"천상계 재물 흐름입니다. 숫자만큼 마음도 넉넉해지는 하루! 주변과 기쁨을 나누면 더 좋겠습니다."
+];
+function expBand(v){return v>=220?22:Math.floor(v/10)}
+function expRange(i){return i===22?"220점 이상":`${i*10}~${i*10+9}점`}
+function wealthBand(v){return v>=10000?100:Math.floor(v/100)}
+function wealthRange(i){return i===100?"10,000점 이상":`${fmt(i*100)}~${fmt(i*100+99)}점`}
+
+function beniBand(v){return Math.min(20, Math.max(0, Math.floor(v)))}
+const beniLines = [
+"오늘의 베니는 아직 조용합니다. 눈에 띄는 보너스는 없지만, 작은 행운이 꼭 필요한 순간을 위해 잠복 중일지도 몰라요.",
+"베니가 살짝 얼굴을 내밀었습니다. 티는 많이 안 나도 이런 작은 보너스가 모여 쏠쏠한 재미를 만들어 줍니다.",
+"작은 행운 하나가 주머니에 들어온 느낌입니다. 별것 아닌 듯해도 막상 필요할 때는 꽤 반가운 점수죠.",
+"베니 보너스가 조금씩 쌓입니다. 오늘의 조연 같지만, 좋은 순간을 완성하는 데 꼭 필요한 역할을 하고 있어요.",
+"소소한 보너스가 찾아왔습니다. 커다란 선물은 아니어도 예상 밖에 받으면 기분 좋은 법! 알뜰하게 챙겨두세요.",
+"베니가 은근히 존재감을 드러냅니다. 작은 보너스 하나가 하루의 기분을 바꿔놓을 수 있답니다.",
+"뜻밖의 행운이 제법 모였습니다. 별거 아닌 것 같아도 없으면 허전한 점수, 바로 베니의 매력이죠.",
+"베니 보너스가 제법 든든합니다. 오늘은 작은 행운을 놓치지 않고 잘 주워 담은 날이네요.",
+"조용한 행운이 차곡차곡 쌓였습니다. 큰 대박보다 이런 알짜 보너스가 오래 기억에 남을 때도 있어요.",
+"베니가 평균선에 가까워졌습니다. 곧 보너스운의 기본기를 갖추겠네요. 작은 점수도 소중히!",
+"기본 기준 10점 달성! 베니 보너스운 평균입니다. 눈에 확 띄지는 않아도 꼭 필요한 순간 힘을 보태는 알짜 점수예요.",
+"평균을 넘어선 보너스운입니다. 생각지도 못한 작은 선물을 받은 듯한 기분! 베니가 제 몫을 톡톡히 했습니다.",
+"뜻밖의 행운이 제법 따라붙습니다. 별것 아닌 점수라고 넘기지 마세요. 작은 보너스가 모여 큰 만족을 만듭니다.",
+"베니 보너스가 풍성해졌습니다. 주인공은 아니어도 파티에 꼭 필요한 지원 캐릭터처럼 든든하네요.",
+"작은 행운이 연달아 들어오는 흐름입니다. 기대하지 않았던 보너스가 하루를 더 즐겁게 만들어 줍니다.",
+"베니가 제대로 활약합니다! 큰 점수만큼 화려하진 않아도 필요한 순간 등장하는 숨은 공신이네요.",
+"보너스운 상위권입니다. 오늘은 뜻밖의 작은 이득을 발견하는 재미가 있겠습니다. 놓치지 말고 챙겨보세요.",
+"베니가 반짝반짝 빛납니다. 사소해 보여도 쌓이면 무시할 수 없는 보너스, 오늘은 그 가치를 제대로 보여주네요.",
+"숨은 행운이 꽤 크게 모였습니다. 베니는 조연이 아니라 꼭 필요한 감초라는 사실을 증명하는 날입니다.",
+"보너스운이 거의 만점권입니다. 예상 못 한 도움이나 작은 이득을 만난 듯한 기분 좋은 하루로 풀이됩니다.",
+"베니 20점 만점! 뜻밖의 행운 보너스가 가득합니다. 별거 아닌 듯 보여도 없으면 아쉬운 필수 점수, 오늘은 완벽하게 챙겼네요!"
+];
+function beniText(v){
+ if(v===10) return beniLines[10];
+ return beniLines[Math.min(20,v)];
+}
+
+function wealthText(i){
+ const avg=20; // 2,000 points
+ let phrase=wealthPhrases[Math.min(wealthPhrases.length-1,Math.floor(i/5))];
+ if(i===avg) phrase="재물운 평균인 2,000점을 달성했습니다! 과하지도 부족하지도 않은 균형 잡힌 흐름입니다. 오늘은 지출과 모으기의 균형을 잘 맞춰보세요.";
+ if(i<avg) phrase += " 평균선까지는 아직 여유가 있지만, 오늘의 작은 절약이 다음 운세의 밑천이 됩니다.";
+ if(i>avg && i<100) phrase += " 평균을 넘어선 만큼 기분 좋은 흐름입니다. 들어온 이니를 잘 지키는 것도 재물운의 일부예요.";
+ if(i===100) phrase="10,000점 이상! 재물운 최종 단계에 도달했습니다. 이니 금고가 황금빛으로 빛나는 전설의 날이네요. 다만 운세는 재미로, 소비와 선택은 늘 신중하게!";
+ return phrase;
+}
+function show(prefix,score,band,range,text){
+ $(prefix+"Score").textContent=fmt(score)+(prefix==="wealth"?" 이니":prefix==="beni"?" 베니":" 경험치");
+ $(prefix+"Tier").textContent=`${range} · ${band+1}단계`;
+ $(prefix+"Text").textContent=text;
+}
+
+function clubFortune(){
+ const ini=num("likeIni");
+ const beni=num("likeBeni");
+ if(ini===18 && beni===0){
+  return {score:"18클럽 재입성",tier:"🚨 오늘도 클럽행",text:"아이고, 또 이니만 18점! 베니는 감감무소식이라 18클럽 회원 자격을 유지하게 됐습니다. 매일매일 이니만 들어오는 이 답답함… 오늘도 출석 도장 찍나요? 다음에는 베니 보너스가 꼭 함께하길!"};
+ }
+ if(ini===18 && beni>0){
+  return {score:"클럽 탈출 성공!",tier:"🎉 베니 구출 작전 성공",text:`이니는 18점이지만 베니 ${fmt(beni)}점이 함께 들어왔습니다! 이니만 달랑 18점이던 굴레에서 벗어났네요. 드디어 18클럽 탈출 성공! 작지만 꼭 필요한 베니가 오늘의 구세주입니다.`};
+ }
+ if(ini!==18 && beni>0){
+  return {score:"18클럽 탈출 성공!",tier:"🍀 베니 보너스 동반",text:`이번에는 이니 ${fmt(ini)}점에 베니 ${fmt(beni)}점까지 챙겼습니다. 이니만 18점에 갇히지 않고 베니까지 얻었으니 18클럽 탈출 성공으로 인정! 작아 보여도 베니 한 점이 참 소중하네요.`};
+ }
+ return {score:"18클럽 해당 없음",tier:"🙂 오늘은 무사 통과",text:`구독·좋아요 결과가 이니 ${fmt(ini)}점, 베니 0점입니다. 이니만 18점인 상황은 아니라 18클럽에는 해당하지 않습니다. 다음에는 베니까지 따라와 주면 더 반갑겠죠!`};
+}
+
+$("judge").addEventListener("click",()=>{
+ const t=totals(), eb=expBand(t.exp), wb=wealthBand(t.ini), bb=beniBand(t.beni);
+ const start=num("startCount");
+ let g=growthLines[eb], h=healthLines[eb];
+ if(t.exp===50){g="경험치 평균 50점을 정확히 달성했습니다! 오늘의 성장 페이스는 딱 표준이자 안정권입니다. 무리하게 더 달리기보다 이 꾸준함을 이어가세요.";h="건강운 기준점인 경험치 50점입니다. 오늘은 무난한 균형을 목표로 삼아보세요. 쉬어갈 때 쉬고, 움직일 때 안전하게 움직이는 것이 최고입니다.";}
+ if(start>0){g+=` 참고로 마블 출발점 ${start}회는 아쉬운 꽝 기록! 성장운 해설에는 작은 감점 요인으로만 반영해 재미로 봐주세요.`;h+=" 출발점에 발목 잡혔다고 너무 속상해하지 마세요. 잠깐 쉬어가는 것도 컨디션 관리입니다.";}
+ show("growth",t.exp,eb,expRange(eb),g);
+ show("health",t.exp,eb,expRange(eb),h);
+ show("wealth",t.ini,wb,wealthRange(wb),wealthText(wb));
+ show("beni",t.beni,bb,`${bb}점`,beniText(bb));
+ const club=clubFortune(); $("clubScore").textContent=club.score; $("clubTier").textContent=club.tier; $("clubText").textContent=club.text;
+ $("resultPanel").hidden=false;
+ $("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("reset").addEventListener("click",()=>{
+ ids.forEach(id=>$(id).value="");
+ totals();$("resultPanel").hidden=true;
+});
+totals();
+$("openNewTab").addEventListener("click",()=>{window.open(window.location.href,"_blank","noopener");});
+</script>
+</body></html>
